@@ -1,0 +1,20 @@
+## Interface: 16001, 11509, 20506, 50504, 38002
+## Title: Spud
+## Notes: Circular flat-textured power ring. /spud for options.
+## Author: Crafty
+## Version: 1.0.0
+## SavedVariables: SpudDB
+## OptionalDeps: EllesmereUI, LibSharedMedia-3.0
+## IconTexture: Interface\AddOns\Spud\media\icon
+## AddonCompartmentFunc: Spud_OnAddonCompartmentClick
+
+Util.lua
+Fonts.lua
+Classes.lua
+Spud.lua
+Cooldowns.lua
+Units.lua
+Auras.lua
+CastBars.lua
+ActionBars.lua
+Config.lua
