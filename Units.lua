@@ -189,14 +189,12 @@ function ns.SyncUnitClicks()
     local ringShown = ns.frame:IsShown()
     local k = ns.frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
     -- widen the hit area across the bar so thin lines (and their text) are easy to hit
-    local pad = db.ufFontSize + 4
-
     for unit, btn in pairs(clicks) do
         local b = bars[unit]
         local c = unit == "player" and db.ufPlayer or db.ufTarget
         if db.ufEnabled and db.ufClickable and c and ringShown and fx and b.w then
             local w, h = b.w, b.h
-            if db.ufOrient == "vertical" then w = w + 8 else h = h + 2 * pad end
+            if db.ufOrient == "vertical" then w = w + 8 else h = h + 2 * (ns.UnitTextHeight(unit) + 1) end
             btn:ClearAllPoints()
             btn:SetPoint("CENTER", UIParent, "BOTTOMLEFT", (fx + b.cx) * k, (fy + b.cy) * k)
             btn:SetSize(w * k, h * k)
@@ -212,6 +210,28 @@ end
 ----------------------------------------------------------------------
 -- Layout / style
 ----------------------------------------------------------------------
+-- Widest health value expected per format, in characters.
+local VALUE_CHARS = { none = 0, percent = 4, current = 6, curmax = 13, both = 13 }
+local NAME_CHARS = 12 -- room a name needs before it shares the value's row
+
+-- A short horizontal line has no room for name and value side by side, so the
+-- name gets its own row. Text widths can be secret, so this is estimated from
+-- the settings rather than measured.
+local function Stacked(unit)
+    if db.ufOrient == "vertical" then return false end
+    local p = unit == "player" and "ufPlayer" or "ufTarget"
+    local chars = VALUE_CHARS[db[p .. "Text"]] or 0
+    if chars == 0 or not db[p .. "Name"] then return false end
+    return db.ufLength < (chars + NAME_CHARS) * db.ufFontSize * 0.55
+end
+
+-- Height of the text above / below a unit's line (0 for vertical lines).
+function ns.UnitTextHeight(unit)
+    if db.ufOrient == "vertical" then return 0 end
+    local row = db.ufFontSize + 3
+    return Stacked(unit) and row * 2 or row
+end
+
 -- side: -1 = left of the ring, 1 = right
 local function Place(b, side)
     local L, T, gap = db.ufLength, db.ufThickness, db.ufGap
@@ -257,6 +277,8 @@ local function Place(b, side)
     ns.ApplyFont(b.name, "Units", size, db.unitTextColor)
     b.value:ClearAllPoints()
     b.name:ClearAllPoints()
+    b.name:SetWidth(0)
+    b.name:SetWordWrap(false)
     local outer = side < 0 and "LEFT" or "RIGHT"
     local inner = side < 0 and "RIGHT" or "LEFT"
     if vertical then
@@ -273,9 +295,24 @@ local function Place(b, side)
         local bp = above and "TOP" or "BOTTOM"
         local dy = above and 2 or -2
         b.value:SetPoint(vp .. inner, b, bp .. inner, 0, dy)
-        b.name:SetPoint(vp .. outer, b, bp .. outer, 0, dy)
         b.value:SetJustifyH(inner)
-        b.name:SetJustifyH(outer)
+        if Stacked(b.unit) then
+            -- second row, growing outward from the ring end; below the line it
+            -- is cut to the line's length to stay clear of the auras
+            local row = size + 3
+            b.name:SetPoint(vp .. inner, b, bp .. inner, 0, dy + (above and row or -row))
+            if not above then b.name:SetWidth(b.w) end
+            b.name:SetJustifyH(inner)
+        else
+            b.name:SetPoint(vp .. outer, b, bp .. outer, 0, dy)
+            -- cut long names before the value (or at the line's end without one)
+            if db[(b.unit == "player" and "ufPlayer" or "ufTarget") .. "Text"] == "none" then
+                b.name:SetPoint(vp .. inner, b, bp .. inner, 0, dy)
+            else
+                b.name:SetPoint(vp .. inner, b.value, vp .. outer, side < 0 and -4 or 4, 0)
+            end
+            b.name:SetJustifyH(outer)
+        end
     end
 end
 
