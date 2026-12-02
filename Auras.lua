@@ -34,8 +34,8 @@ local function K(S, key) return db[S.prefix .. key] end
 -- Geometry
 ----------------------------------------------------------------------
 -- Space under the line taken by its own text when that's below.
-local function TextClear()
-    if db.ufOrient ~= "vertical" and db.ufTextPos == "below" then return db.ufFontSize + 3 end
+local function TextClear(S)
+    if db.ufOrient ~= "vertical" and db.ufTextPos == "below" then return ns.UnitTextHeight(S.unit) end
     return 0
 end
 
@@ -53,7 +53,7 @@ local function AurasOn(S) return LineOn(S) and K(S, "Enabled") end
 function ns.AuraBlockHeight(unit)
     local S = units[unit]
     if not (ready and S and LineOn(S)) then return 0 end
-    return TextClear() + K(S, "Gap") + 1
+    return TextClear(S) + K(S, "Gap") + 1
 end
 
 local function LineLength(line)
@@ -301,7 +301,7 @@ Refresh = function(S) -- forward-declared above (DrainOne calls it)
 
     -- divider: just under the line (and its text), from the ring end outward
     S.divider:ClearAllPoints()
-    S.divider:SetPoint("TOP" .. inner, line, "BOTTOM" .. inner, 0, -(TextClear() + K(S, "Gap")))
+    S.divider:SetPoint("TOP" .. inner, line, "BOTTOM" .. inner, 0, -(TextClear(S) + K(S, "Gap")))
     S.divider:SetHeight(1)
     S.lineLen = lineLen -- width set by SizeDivider below
     local c = K(S, "LineColor")
@@ -313,7 +313,7 @@ Refresh = function(S) -- forward-declared above (DrainOne calls it)
     local x = outward * (lineLen + K(S, "ColGap"))
     local padUp, padDown = K(S, "Pad"), K(S, "Pad")
     if K(S, "Match") then
-        padUp = TextClear() + K(S, "Gap") -- the health bar's bottom edge to the divider
+        padUp = TextClear(S) + K(S, "Gap") -- the health bar's bottom edge to the divider
         padDown = db.cbGap                -- the divider to the cast bar's top edge
     end
     S.anchors.buffs:ClearAllPoints()

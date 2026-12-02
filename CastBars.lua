@@ -68,7 +68,7 @@ local function Place(f)
     if auraBlock > 0 then
         gap = gap + auraBlock -- below the target's buffs / divider / debuffs (includes its text)
     elseif not vertical and ((db.ufTextPos == "above") == above) then
-        gap = gap + db.ufFontSize + 3
+        gap = gap + ns.UnitTextHeight(f.unit)
     end
 
     f:ClearAllPoints()
