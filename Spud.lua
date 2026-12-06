@@ -103,6 +103,23 @@ local defaults = {
     ufTargetText = "percent",
     ufTargetName = true,
     ufTargetLevel = true,
+    -- small lines: target of target over the target line, focus over the player line
+    ufMiniSide = "above",    -- above | below their main line
+    ufMiniLength = 80,
+    ufMiniThickness = 4,
+    ufMiniGap = 4,           -- past the main line's text / cast bar
+    ufToT = true,
+    ufToTColorMode = "reaction",
+    ufToTColor = { 0.85, 0.2, 0.2 },
+    ufToTText = "none",
+    ufToTName = true,
+    ufToTLevel = false,
+    ufFocus = true,
+    ufFocusColorMode = "reaction",
+    ufFocusColor = { 0.6, 0.4, 0.9 },
+    ufFocusText = "none",
+    ufFocusName = true,
+    ufFocusLevel = false,
     -- cast bars (CastBars.lua): under / over the player and target lines
     cbPlayer = true,
     cbTarget = true,

@@ -7,7 +7,7 @@ Spud is a World of Warcraft addon that puts your power, cooldowns, health, casts
 - **Power ring:** shows mana, rage, energy, focus or runic power, and follows your stance or form automatically. Size, thickness, arc, colour and fill direction are adjustable.
 - **Swing timer:** a thin main-hand swing ring around the outside, with an optional icon when an on-next-swing attack (such as Heroic Strike or Maul) is queued.
 - **Cooldown tracker:** icons arranged along the ring or beside it, with class defaults, per-form lists, optional per-spec lists and glows for chosen spells.
-- **Unit lines:** slim, clickable player and target health bars on either side of the ring.
+- **Unit lines:** slim, clickable player and target health bars on either side of the ring, with smaller target-of-target and focus lines beside them.
 - **Cast bars:** player and target cast bars beside the unit lines.
 - **Auras:** player and target buffs and debuffs, with filters for your own.
 - **Action bars:** optional bars, including a stance/form bar, with keybind support.
