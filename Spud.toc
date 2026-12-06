@@ -2,7 +2,7 @@
 ## Title: Spud
 ## Notes: Circular flat-textured power ring. /spud for options.
 ## Author: Crafty
-## Version: 1.0.0
+## Version: 1.0.1
 ## SavedVariables: SpudDB
 ## OptionalDeps: EllesmereUI, LibSharedMedia-3.0
 ## IconTexture: Interface\AddOns\Spud\media\icon
