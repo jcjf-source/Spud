@@ -953,7 +953,7 @@ local function BuildPanel()
     end
     builders.Units = function()
     local p, y = pages.Units, -4
-    y = Checkbox(p, y, "Show player / target lines",
+    y = Checkbox(p, y, "Show unit lines",
         function() return db().ufEnabled end, function(v) Set("ufEnabled", v) end)
     y = Checkbox(p, y, "Clickable (left: target, right: menu)",
         function() return db().ufClickable end, function(v) Set("ufClickable", v) end)
@@ -1011,6 +1011,38 @@ local function BuildPanel()
         function() return db().ufTargetName end, function(v) Set("ufTargetName", v) end)
     y = Checkbox(p, y, "Show level",
         function() return db().ufTargetLevel end, function(v) Set("ufTargetLevel", v) end)
+
+    local REACTION_OPTS = {
+        { text = "Reaction", value = "reaction" }, { text = "Class", value = "class" },
+        { text = "Gradient", value = "gradient" }, { text = "Custom", value = "custom" },
+    }
+    y = Header(p, y - 4, "Target of target and focus")
+    local mh = p:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    mh:SetPoint("TOPLEFT", PAD, y - 2)
+    mh:SetWidth(INNER_W)
+    mh:SetJustifyH("LEFT")
+    mh:SetText("Smaller lines: target of target by the target line, focus by the player line.")
+    y = y - 18
+    y = Choice(p, y, "Position", "ufMiniSide", {
+        { text = "Above the line", value = "above" }, { text = "Below the line", value = "below" },
+    })
+    y = Slider(p, y, "Length", "ufMiniLength", 20, 400, 1, "%d px")
+    y = Slider(p, y, "Thickness", "ufMiniThickness", 1, 30, 1, "%d px")
+    y = Slider(p, y, "Gap", "ufMiniGap", 0, 40, 1, "%d px")
+
+    for _, u in ipairs({ { "ufToT", "Target of target" }, { "ufFocus", "Focus" } }) do
+        local k, label = u[1], u[2]
+        y = Header(p, y - 4, label)
+        y = Checkbox(p, y, "Show " .. label:lower() .. " line",
+            function() return db()[k] end, function(v) Set(k, v) end)
+        y = Choice(p, y - 2, "Colour", k .. "ColorMode", REACTION_OPTS)
+        y = ColorSwatch(p, y, "Custom colour", k .. "Color")
+        y = Choice(p, y - 2, "Health text", k .. "Text", TEXT_OPTS)
+        y = Checkbox(p, y, "Show name",
+            function() return db()[k .. "Name"] end, function(v) Set(k .. "Name", v) end)
+        y = Checkbox(p, y, "Show level",
+            function() return db()[k .. "Level"] end, function(v) Set(k .. "Level", v) end)
+    end
 
     y = Header(p, y - 6, "Cast bars")
     y = Checkbox(p, y, "Player cast bar",
